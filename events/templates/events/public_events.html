@@ -1,0 +1,37 @@
+```html
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Upcoming Events</h2>
+
+    <div class="row">
+        {% for event in events %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm p-3">
+
+                {% if event.banner %}
+                <img src="{{ event.banner.url }}"
+                     class="card-img-top"
+                     style="height:220px; object-fit:cover;">
+                {% endif %}
+
+                <h4 class="mt-3">{{ event.title }}</h4>
+                <p>{{ event.description|truncatewords:25 }}</p>
+                <p><strong>Date:</strong> {{ event.date }}</p>
+                <p><strong>Time:</strong> {{ event.time }}</p>
+                <p><strong>Venue:</strong> {{ event.venue }}</p>
+
+                <a href="{% url 'public_event_detail' event.id %}"
+                   class="btn btn-primary">
+                    View Event & Register
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No events available currently.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+```

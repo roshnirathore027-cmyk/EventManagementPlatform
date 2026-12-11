@@ -1,0 +1,162 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Event | Event Management Platform{% endblock %}
+
+{% block content %}
+
+<style>
+    .edit-form-container {
+        max-width: 650px;
+        margin: 35px auto;
+        padding: 35px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .edit-form-container h2 {
+        text-align: center;
+        color: #6254d9;
+        margin-bottom: 25px;
+    }
+
+    .edit-form-container label {
+        display: block;
+        margin: 15px 0 7px;
+        font-weight: 600;
+        color: #444;
+    }
+
+    .edit-form-container input,
+    .edit-form-container textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+        box-sizing: border-box;
+        outline: none;
+    }
+
+    .edit-form-container input:focus,
+    .edit-form-container textarea:focus {
+        border-color: #6254d9;
+        box-shadow: 0 0 5px rgba(98,84,217,0.2);
+    }
+
+    .edit-form-container textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .current-banner {
+        margin-top: 15px;
+        padding: 12px;
+        background: #f7f6ff;
+        border-radius: 10px;
+    }
+
+    .current-banner img {
+        display: block;
+        width: 180px;
+        max-width: 100%;
+        height: auto;
+        margin-top: 10px;
+        border-radius: 8px;
+    }
+
+    .edit-form-container button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 13px;
+        border: none;
+        border-radius: 8px;
+        background: #6254d9;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .edit-form-container button:hover {
+        background: #4d40bd;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #6254d9;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .edit-form-container {
+            margin: 20px 10px;
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="edit-form-container">
+
+    <h2>Edit Event ✏️</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Event Name</label>
+        <input type="text" name="title"
+               value="{{ event.title }}" required>
+
+        <label>Event Description</label>
+        <textarea name="description" required>{{ event.description }}</textarea>
+
+        <label>Event Date</label>
+        <input type="date" name="date"
+               value="{{ event.date|date:'Y-m-d' }}" required>
+
+        <label>Event Time</label>
+        <input type="time" name="time"
+               value="{{ event.time|time:'H:i' }}" required>
+
+        <label>Event Venue</label>
+        <input type="text" name="venue"
+               value="{{ event.venue }}" required>
+
+        <label>Maximum Participants (Capacity)</label>
+        <input type="number" name="capacity"
+               min="1" value="{{ event.capacity }}" required>
+
+        <label>Ticket Price (₹)</label>
+        <input type="number" name="ticket_price"
+               min="0" step="0.01"
+               value="{{ event.ticket_price }}" required>
+
+        <label>Upload New Banner (Optional)</label>
+        <input type="file" name="banner" accept="image/*">
+
+        {% if event.banner %}
+            <div class="current-banner">
+                <strong>Current Banner:</strong>
+                <img src="{{ event.banner.url }}" alt="Current Event Banner">
+            </div>
+        {% endif %}
+
+        <button type="submit">Update Event</button>
+
+    </form>
+
+    <a class="back-link" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
