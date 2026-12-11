@@ -240,3 +240,7 @@ The main objective of this project is to simplify event management by providing 
 
 \*\*Language:\*\* Python
 
+## Demo Video
+
+[Watch Project Demo](https://drive.google.com/file/d/1ZzBO46_HU9b6h0_vA6xZ-azpfwYZYsMV/view?usp=sharing)
+
